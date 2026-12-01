@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-desk: #EDE8DC;
+  --color-paper: #FBF8F1;
+  --color-paper-alt: #F4EFE3;
+  --color-ink: #1E1B18;
+  --color-ink-muted: #665E54;
+  --color-crimson: #9B1B30;
+  --color-crimson-dark: #7A1425;
+  --color-rule: #DED6C6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #1E1B18;
+    background-color: #EDE8DC;
+  }
+}
+
+.font-editorial-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-editorial-body {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Realistic book spread spine and page shadows */
+.book-spread-shadow {
+  box-shadow:
+    0 20px 50px -18px rgba(30, 27, 24, 0.24),
+    0 6px 18px -8px rgba(30, 27, 24, 0.14),
+    0 0 0 1px rgba(176, 165, 146, 0.45);
+}
+
+.page-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(30, 27, 24, 0.08) 0%,
+    rgba(30, 27, 24, 0.03) 2.5%,
+    rgba(30, 27, 24, 0) 8%
+  );
+}
+
+.page-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(30, 27, 24, 0.07) 0%,
+    rgba(30, 27, 24, 0.025) 2.5%,
+    rgba(30, 27, 24, 0) 8%
+  );
+}
+
+.chapter-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.35rem;
+  font-weight: 700;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.55rem;
+  margin-top: 0.2rem;
+  color: #9B1B30;
+}
+
+/* Subtle custom scrollbars for reading drawers */
+.editorial-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(102, 94, 84, 0.28);
+  border-radius: 3px;
+}
+
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 94, 84, 0.48);
+}
+
+@keyframes passage-flash {
+  0% {
+    background-color: rgba(155, 27, 48, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-passage-flash {
+  animation: passage-flash 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-passage-flash {
+    animation: none;
+  }
+}

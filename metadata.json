@@ -1,0 +1,6 @@
+{
+  "name": "Mười Nguyên Lý Kinh Tế Học — Giáo Trình Lật Trang Học Thuật",
+  "description": "Giáo trình điện tử tương tác tiếng Việt chuyển ngữ học thuật Chương 1 (Ten Principles of Economics) của N. Gregory Mankiw, tích hợp đánh dấu văn bản, ghi chú, từ điển thuật ngữ và trợ lý AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
